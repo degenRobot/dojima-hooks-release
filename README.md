@@ -2,7 +2,7 @@
 
 Account contracts on RISEx can register rules for risk-adding orders. The gateway runs each account’s rules before routing and after immediate fills. The examples cover order size, daily loss, delegate limits and stop-loss triggers.
 
-- [Live RISE testnet demo](https://dojima-testnet.vercel.app/#/labs/hooks)
+- [Live RISE testnet demo](https://labs.dojima-fi.xyz/hooks/#/labs/hooks)
 - [Testnet addresses and deployment provenance](deploy/testnet.json)
 - [Standalone screenshots](docs/showcase/README.md)
 - [Dojima Finance](https://www.dojima-fi.xyz)
