@@ -1,3 +1,4 @@
+import { WalletButton } from '../components/Wallet'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { RisexLogo } from '../brand/partners'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
@@ -608,6 +609,7 @@ export function HooksLab() {
         }
         actions={
           <>
+            <WalletButton anyChain />
             {!address && localConnector && (
               <>
                 <button type="button" className="btn btn-primary" data-testid="hook-use-local-key" onClick={handleUseLocalKey}>

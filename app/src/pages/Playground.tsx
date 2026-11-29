@@ -1,3 +1,4 @@
+import { WalletButton } from '../components/Wallet'
 import { useState, type ReactNode } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import type { Address, EIP1193Provider } from 'viem'
@@ -10,7 +11,7 @@ import { useBrowserKey } from '../hooks/sessionKeys'
 import { ExplorerLink, Tabs } from '../hooks/showcase'
 import { FieldInput, Review } from '../kit/ticket'
 import { toast } from '../kit/toast'
-import { PageHead, Panel, Rows, Skel, StatusChip, WalletHint } from '../kit/ui'
+import { PageHead, Panel, Rows, Skel, StatusChip } from '../kit/ui'
 import { price, risexTestnet, useVenueMarkets } from '../market/venue'
 import { testnetWallet } from '../kit/wallet'
 
@@ -144,7 +145,7 @@ export function Playground() {
                   : 'Make a throwaway wallet in this tab. It holds test funds only and is gone when you close the tab.'
                 : walletSigner
                   ? 'Your connected wallet. Registering a key asks it to sign one message on RISE testnet.'
-                  : 'Connect a wallet from the top bar to use it here instead of a throwaway one.'
+                  : 'Connect your wallet to use it here instead of a throwaway one.'
             }
           >
             {mode === 'burner' ? (
@@ -157,10 +158,8 @@ export function Playground() {
                   <ExplorerLink a={burner.account.address}>{burner.account.address}</ExplorerLink>
                 </div>
               )
-            ) : walletSigner ? (
-              <div className="g-chip mono">{walletSigner.address}</div>
             ) : (
-              <WalletHint what="use it here" />
+              <WalletButton anyChain />
             )}
           </Step>
           <Step n={2} title="Test funds" state={stateOf(1)} sub="1,000 test USDC from the RISEx faucet, once per wallet. It also opens the account on RISEx.">

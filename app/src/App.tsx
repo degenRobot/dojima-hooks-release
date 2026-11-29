@@ -2,12 +2,8 @@
 import './labsStyles'
 import { useSyncExternalStore } from 'react'
 import { LabsMasthead } from './brand/LabsMasthead'
-import { Wordmark } from './brand/Wordmark'
-import { NetworkChip } from './brand/NetworkChip'
-import { WalletButton } from './components/Wallet'
 import { ErrorBoundary } from './components/ErrorBoundary'
-import { ModeToggle } from './theme/ModeToggle'
-import { NAV, resolveRoute } from './routes'
+import { resolveRoute } from './routes'
 import { HooksLab } from './pages/HooksLab'
 import { Playground } from './pages/Playground'
 import { HowItWorks } from './pages/HowItWorks'
@@ -25,20 +21,7 @@ export default function App() {
   const section = route.startsWith('/trade/') ? '/trade' : route
   return (
     <div className="desk desk-app">
-      <LabsMasthead />
-      <header className="desk-nav">
-        <Wordmark surface="Hooks" href={'#' + NAV[0][0]} />
-        <nav className="mono-nav" aria-label="Main navigation">
-          {NAV.map(([path, label]) => (
-            <a key={path} href={'#' + path} aria-current={section === path ? 'page' : undefined}>{label}</a>
-          ))}
-        </nav>
-        <div className="connect">
-          <NetworkChip network="testnet" />
-          <ModeToggle />
-          <WalletButton anyChain />
-        </div>
-      </header>
+      <LabsMasthead section={section} />
       <main className="desk-main labs">
         <ErrorBoundary scope="Hooks" resetKey={section}>
           {route === '/labs/playground' ? <Playground /> : route === '/labs/how' ? <HowItWorks /> : <HooksLab />}
