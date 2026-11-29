@@ -18,7 +18,7 @@ import './how/how.css'
 
 const BASE = '/labs/how'
 const V4_DOCS = 'https://docs.uniswap.org/contracts/v4/concepts/hooks'
-const REPO = 'https://github.com/degenRobot/dojima-hooks'
+const REPO = 'https://github.com/degenRobot/dojima-hooks-release'
 const HUB = import.meta.env.BASE_URL !== '/' ? '/' : 'https://labs.dojima-fi.xyz'
 
 const SECTIONS: readonly Section[] = [
