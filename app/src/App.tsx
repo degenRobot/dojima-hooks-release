@@ -1,6 +1,7 @@
 // First: the stylesheets, ending with the shared theme, load before any component pulls theme.css in early.
 import './labsStyles'
 import { useSyncExternalStore } from 'react'
+import { LabsMasthead } from './brand/LabsMasthead'
 import { Wordmark } from './brand/Wordmark'
 import { NetworkChip } from './brand/NetworkChip'
 import { WalletButton } from './components/Wallet'
@@ -24,6 +25,7 @@ export default function App() {
   const section = route.startsWith('/trade/') ? '/trade' : route
   return (
     <div className="desk desk-app">
+      <LabsMasthead />
       <header className="desk-nav">
         <Wordmark surface="Hooks" href={'#' + NAV[0][0]} />
         <nav className="mono-nav" aria-label="Main navigation">
@@ -45,7 +47,15 @@ export default function App() {
       <Toaster />
       <footer className="desk-footer">
         <span>RISE testnet, chain 11155931 · test funds only</span>
-        {import.meta.env.BASE_URL !== '/' && <a href="/">All Labs</a>}
+        {import.meta.env.BASE_URL !== '/' && (
+          <>
+            <a href="/">All Labs</a>
+            <a href="/book/">Synthetic Book</a>
+          </>
+        )}
+        <a href="https://github.com/degenRobot/rise-improvement-proposals" rel="noopener">
+          RIPs ↗
+        </a>
         <a href="https://www.dojima-fi.xyz">Dojima Finance</a>
       </footer>
     </div>

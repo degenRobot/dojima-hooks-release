@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { RisexLogo } from '../brand/partners'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { formatUnits, getAddress, isAddress, parseUnits, type Address, type Hex } from 'viem'
 import { useAccount, useConnect } from 'wagmi'
@@ -763,7 +764,11 @@ export function HooksLab() {
       <section className="hk-hero" aria-labelledby="hk-title">
         <div className="hk-hero-copy">
           <p className="eyebrow hk-eyebrow">
-            Hooks · RISE testnet <RoleChip e={EXPERIMENTS.find((x) => x.key === 'hooks')!} live="Live" pending="Checks live" />
+            <span>Dojima Labs · testnet</span>
+            <span className="hk-on">
+              on <RisexLogo height={12} />
+            </span>
+            <RoleChip e={EXPERIMENTS.find((x) => x.key === 'hooks')!} live="Live" pending="Checks live" />
           </p>
           <h1 id="hk-title">Rules your account runs on every order</h1>
           <p className="lede">

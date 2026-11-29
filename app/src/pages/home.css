@@ -16,6 +16,12 @@
   flex-wrap: wrap;
   margin: 0;
 }
+.hk-on {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+}
 .labs .hk-hero h1 {
   margin: 16px 0 18px;
   max-width: 14ch;

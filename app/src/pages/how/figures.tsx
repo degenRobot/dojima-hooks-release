@@ -26,7 +26,7 @@ export function orderTrip() {
       <Box x={350} y={144} w={142} h={52} t="Daily loss" s="loss < limit" cls="row" d={700} />
       <Box x={350} y={204} w={142} h={52} t="Delegate" s="caller allowed" cls="row" d={760} />
       <Ln pts={[[506, 158], key[3]]} cls="key" d={900} />
-      <Box x={534} y={124} w={120} h={68} t="RISEx" s="fills the order" cls="key" d={980} />
+      <Box x={534} y={124} w={120} h={68} logo s="fills the order" cls="key" d={980} />
       <Ln pts={[key[4], [682, 158]]} cls="key" d={1140} />
       <Zone x={682} y={50} w={150} h={234} t="After the fill" cls="after" d={1180} />
       <Box x={694} y={84} w={126} h={52} t="Size cap" s="leverage ≤ max" cls="row" d={1260} />
@@ -80,7 +80,7 @@ export function orderTrip() {
         cls="key"
         d={740}
       />
-      <Box x={60} y={332} w={180} h={56} t="RISEx" s="fills the order" cls="key" d={800} />
+      <Box x={60} y={332} w={180} h={56} logo s="fills the order" cls="key" d={800} />
       <Ln
         pts={[
           [150, 388],
@@ -172,7 +172,7 @@ export function closePath() {
         lbl={[[500, 286, 'reduce-only orders and cancels', 'middle', 'k']]}
       />
       <Box x={392} y={180} w={210} h={60} t="Your rules" s="not called" cls="dead" d={900} />
-      <Box x={712} y={102} w={130} h={66} t="RISEx" s="order placed" cls="key" d={1060} />
+      <Box x={712} y={102} w={130} h={66} logo s="order placed" cls="key" d={1060} />
       <Fd d={1240}>
         <Check x={716} y={196} />
         <T x={734} y={196} cls="lbl soft">
@@ -237,7 +237,7 @@ export function closePath() {
         ]}
         d={760}
       />
-      <Box x={40} y={314} w={220} h={54} t="RISEx" s="order placed" cls="key" d={880} />
+      <Box x={40} y={314} w={220} h={54} logo s="order placed" cls="key" d={880} />
       <Fd d={1040}>
         <T x={150} y={396} a="middle" cls="lbl soft">
           Closes: the position must not grow
@@ -281,7 +281,7 @@ export function heroTrip(refused = false) {
         cls={refused ? 'dash' : 'key'}
         d={700}
       />
-      <Box x={288} y={96} w={84} h={48} t="RISEx" cls={refused ? 'dead' : 'key'} d={760} />
+      <Box x={288} y={96} w={84} h={48} logo cls={refused ? 'dead' : 'key'} d={760} />
       <Ln
         pts={[
           [372, 120],
