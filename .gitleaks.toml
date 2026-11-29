@@ -1,0 +1,23 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Public deployment address or contract storage slot in contracts/test/hooks/Prewalk.t.sol"
+condition = "AND"
+regexTarget = "line"
+paths = ['^contracts/test/hooks/Prewalk\.t\.sol$']
+regexes = ['(?i)0x(?:6DA86F486b5E6536358F5b122dBe184522CA0eE3)[^a-f0-9]']
+
+[[allowlists]]
+description = "Public deployment address or contract storage slot in contracts/test/hooks/TestnetSetup.sol"
+condition = "AND"
+regexTarget = "line"
+paths = ['^contracts/test/hooks/TestnetSetup\.sol$']
+regexes = ['(?i)0x(?:1C9909EF68aC870ddb788dcE6955C4AC77A77a4C|6DA86F486b5E6536358F5b122dBe184522CA0eE3)[^a-f0-9]']
+
+[[allowlists]]
+description = "Public deployment address or contract storage slot in deploy/testnet.json"
+condition = "AND"
+regexTarget = "line"
+paths = ['^deploy/testnet\.json$']
+regexes = ['(?i)0x(?:1C9909EF68aC870ddb788dcE6955C4AC77A77a4C)[^a-f0-9]']

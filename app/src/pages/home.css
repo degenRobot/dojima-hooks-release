@@ -1,0 +1,264 @@
+/* The Hooks home page: hero, the five-step guided flow, and the desk under it. Tokens come from theme.css. */
+
+/* ---------- hero ---------- */
+.hk-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+  gap: 48px;
+  align-items: center;
+  min-height: 420px;
+  margin: 8px 0 40px;
+}
+.hk-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0;
+}
+.labs .hk-hero h1 {
+  margin: 16px 0 18px;
+  max-width: 14ch;
+  font-size: calc(var(--h1-size) * 1.2);
+  line-height: 1.03;
+}
+.hk-hero .lede {
+  max-width: 46ch;
+  margin: 0;
+}
+.hk-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+.hk-hero-art {
+  min-width: 0;
+  padding: 18px;
+  border-radius: var(--radius-xl);
+  background: var(--card);
+  box-shadow: var(--shadow-surface);
+}
+
+/* ---------- guided flow ---------- */
+.hk-flow {
+  margin-bottom: 40px;
+  padding: 10px;
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  scroll-margin-top: 88px;
+}
+.hk-steps {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 3px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+}
+.hk-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--faint);
+  font: 500 13.5px/1 var(--sans);
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+.hk-pill:hover {
+  color: var(--text);
+}
+.hk-pill-n {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: var(--soft);
+  color: var(--muted);
+}
+.hk-pill.done .hk-pill-n {
+  background: var(--up-soft);
+  color: var(--up);
+}
+.hk-pill.on {
+  background: var(--seg-on);
+  color: var(--text);
+  box-shadow: var(--shadow-seg);
+}
+.hk-pill.on .hk-pill-n {
+  background: var(--accent-fill);
+  color: var(--accent-text);
+}
+.hk-panel {
+  padding: 30px 30px 8px;
+  animation: hk-in 0.25s var(--ease);
+}
+@keyframes hk-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.hk-step-k {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--faint);
+}
+.labs .hk-step-t {
+  margin: 0;
+  font: 400 32px/1.1 var(--serif);
+  letter-spacing: var(--display-track);
+  color: var(--text);
+  text-transform: none;
+}
+.hk-step-p {
+  max-width: 62ch;
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.hk-step-p p {
+  margin: 0;
+}
+.hk-step-p .hook-lk-inline {
+  margin-top: 16px;
+}
+.hk-step-status {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.hk-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+}
+.hk-ok::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--up);
+}
+.hk-note {
+  margin-top: 12px !important;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--soft);
+  font-size: 14px;
+}
+.hk-step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+.hk-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 18px 10px;
+  border-top: 1px solid var(--border);
+  margin-top: 22px;
+}
+.hk-nav .btn {
+  min-height: 36px;
+}
+.hk-nav .btn:disabled {
+  opacity: 0.4;
+}
+
+/* ---------- desk ---------- */
+.hk-limits-link {
+  margin: 14px 0 0;
+  font-size: 13.5px;
+  color: var(--faint);
+}
+
+@media (max-width: 960px) {
+  .hk-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    min-height: 0;
+  }
+}
+@media (max-width: 700px) {
+  .hk-hero {
+    margin-top: 0;
+  }
+  .labs .hk-hero h1 {
+    font-size: calc(var(--h1-size-phone) * 1.05);
+    margin: 12px 0 12px;
+  }
+  .hk-hero .lede {
+    font-size: 15.5px;
+  }
+  /* the drawing's text would be under 9px here; the flow below carries the idea */
+  .hk-hero-art {
+    display: none;
+  }
+  .hk-hero-actions .btn {
+    flex: 1;
+  }
+  .hk-flow {
+    padding: 6px;
+  }
+  .hk-pill {
+    padding: 0 4px;
+    min-height: 36px;
+  }
+  .hk-pill-l {
+    display: none;
+  }
+  .hk-pill.on .hk-pill-l {
+    display: inline;
+  }
+  .hk-steps {
+    grid-template-columns: repeat(5, auto);
+    justify-content: space-between;
+  }
+  .hk-panel {
+    padding: 22px 14px 4px;
+  }
+  .labs .hk-step-t {
+    font-size: 26px;
+  }
+  .hk-step-p {
+    font-size: 15px;
+  }
+  .hk-step-actions .btn {
+    width: 100%;
+  }
+  .hk-nav {
+    padding: 8px 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hk-panel {
+    animation: none;
+  }
+  .hk-pill {
+    transition: none;
+  }
+}

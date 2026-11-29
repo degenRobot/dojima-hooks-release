@@ -1,0 +1,225 @@
+/* How it works, Hooks-specific pieces. The page kit is in ../../explainer; tokens come from theme.css. */
+
+.how {
+  padding-top: 12px;
+}
+.how-hero-art {
+  padding: 18px;
+  border-radius: var(--radius-xl);
+  background: var(--card);
+  box-shadow: var(--shadow-surface);
+}
+.how-compare td:first-child {
+  width: 22%;
+  white-space: nowrap;
+}
+.how-compare td:nth-child(2),
+.how-compare td:nth-child(3) {
+  width: 39%;
+}
+.how-compare tr.diff td:last-child {
+  color: var(--text);
+}
+.how-note {
+  margin-top: 4px !important;
+  font-size: 13px !important;
+  color: var(--warn) !important;
+}
+.how-go {
+  margin-top: 18px;
+  font-size: 15px;
+}
+.how-links {
+  margin-top: 22px;
+}
+
+/* ---------- Try a rule ---------- */
+.try {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 18px;
+  align-items: start;
+}
+.try-controls,
+.try-result {
+  padding: 22px 24px;
+  border-radius: var(--radius-xl);
+}
+.try-controls {
+  display: grid;
+  gap: 22px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.try-field {
+  display: grid;
+  gap: 10px;
+}
+.try-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+.try-label b {
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+.try-label span {
+  font-weight: 400;
+  color: var(--faint);
+}
+.try-seg {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.try-range {
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.try-ticks {
+  display: flex;
+  justify-content: space-between;
+  margin: -4px 4px 0;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--faint);
+}
+.try-note {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--faint);
+}
+.try-result {
+  display: grid;
+  gap: 16px;
+  background: var(--card);
+  box-shadow: var(--shadow-surface);
+  transition: box-shadow 0.3s;
+}
+.try-result.refused {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--down) 40%, transparent);
+}
+.try-result.allowed {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--up) 40%, transparent);
+}
+.try-verdict {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.try-verdict strong {
+  font: 400 22px/1.2 var(--serif);
+  letter-spacing: var(--display-track);
+  color: var(--text);
+}
+.try-err {
+  max-width: 100%;
+  padding: 4px 8px;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+  font: 12px/1.4 var(--mono);
+  color: var(--down);
+  background: var(--down-soft);
+}
+.try-rules {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.try-rule {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-chip);
+  font-size: 14px;
+}
+.try-n {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--soft);
+}
+.try-name {
+  flex: 1;
+  min-width: 0;
+  color: var(--text);
+}
+.try-state {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--faint);
+}
+.try-rule.ok .try-state {
+  color: var(--up);
+}
+.try-rule.ok .try-n {
+  color: var(--up);
+  background: var(--up-soft);
+}
+.try-rule.no {
+  box-shadow: inset 0 0 0 1.5px var(--down);
+}
+.try-rule.no .try-state {
+  color: var(--down);
+}
+.try-rule.no .try-n {
+  color: var(--down);
+  background: var(--down-soft);
+}
+.try-rule.skip {
+  opacity: 0.55;
+  background: transparent;
+}
+.try-foot {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.try-error {
+  color: var(--down);
+}
+
+@container xp (max-width: 900px) {
+  .try {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container xp (max-width: 700px) {
+  /* the drawing's text would be under 9px here; Fig. 1 follows with a narrow drawing */
+  .how-hero-art {
+    display: none;
+  }
+  .try-controls,
+  .try-result {
+    padding: 18px;
+    border-radius: var(--radius-lg);
+  }
+  .try-seg button {
+    padding: 0 6px;
+  }
+  .how-compare td:first-child {
+    white-space: normal;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .try-result {
+    transition: none;
+  }
+}

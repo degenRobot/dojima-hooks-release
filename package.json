@@ -1,0 +1,30 @@
+{
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.7"
+  },
+  "name": "dojima-hooks",
+  "workspaces": [
+    "packages/*",
+    "app"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @dojima/app --",
+    "build": "npm run build -w @dojima/app",
+    "preview": "npm run preview -w @dojima/app --",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm test --workspaces --if-present",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "check:links": "python3 scripts/check-links.py",
+    "test:browser": "npm run test:browser -w @dojima/app --",
+    "dev:app": "npm run dev -w @dojima/app --",
+    "refresh:abis": "node scripts/refresh-abis.mjs",
+    "check:deployment": "node scripts/check-deployment.mjs"
+  }
+}

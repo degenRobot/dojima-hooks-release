@@ -1,0 +1,44 @@
+{
+  "chainId": 11155931,
+  "proxyAdmin": "0x515a3B0B71819F7FE72B7C0FeE9A6f789000708C",
+  "risex": {
+    "router": "0x980b8621b8e03c3f396e1dc34c00b14d84f2a20f",
+    "perpsManager": "0x6b3cb699940a1a1814c71b8260a01eac86f26572",
+    "collateralManager": "0x12a62f302e2083bb75d28a4087367580741ad000",
+    "accessManager": "0x1C9909EF68aC870ddb788dcE6955C4AC77A77a4C",
+    "oracle": "0xb588f71d964a8cdbfa0b4c2a918ccb659a6ef2ea",
+    "usdc": "0x8c49baeec2ea2356598ef33ea5dd52267643e677"
+  },
+  "hooks": {
+    "gateway": "0x8Ba76afF9DDae150a18e6a95363a41e30bCd53c7",
+    "gatewayImplementation": "0x0e49B20799085756122e23562C58e7240a59CE28",
+    "riskCapHook": "0xb805bBB1F83EeEDF071ab4Ec059462485872b185",
+    "dailyLossHook": "0xfAa095d6385e7209C5fe68b3148468157db86254",
+    "delegateCapHook": "0x317920df6C3822aFebd06C00777F0b6F3d53F7a2",
+    "demoGatewaySubAccount": "0x10f2315dAe51C540837dd8894098a18e5b74e86D",
+    "deployedAtBlock": 59313866,
+    "commit": "e6a4bc5",
+    "deployTx": "0xf995abc2be64a15e230c6ef00e4aae08b5d640419211ad26f02477c335852ddd",
+    "upgradeTx": "0x023cba5650423436c7be711efd255151e2617c5746e4e189afe733822912ea62"
+  },
+  "proxies": {
+    "hooks": "0x8Ba76afF9DDae150a18e6a95363a41e30bCd53c7"
+  },
+  "implementations": {
+    "hooks": "0x0e49B20799085756122e23562C58e7240a59CE28"
+  },
+  "provenance": {
+    "importedFrom": "181ccd5d65d281dcc44c59db41cbdf10fa65df75",
+    "bytecodeComparison": "Runtime compared after resolving immutable values and linked libraries and excluding Solidity metadata.",
+    "historicalSource": "e6a4bc51178fe49206514715207c1fc9712f872d",
+    "historicalRuntimeMatches": [
+      "HookGateway",
+      "RiskCapHook",
+      "DailyLossHook",
+      "DelegateCapHook"
+    ],
+    "importedRuntimeDiffers": [
+      "DailyLossHook"
+    ]
+  }
+}
